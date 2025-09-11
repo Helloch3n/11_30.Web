@@ -55,7 +55,16 @@ const form = reactive({
 const rules = {
   username: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
   oldPassword: [{ required: true, message: '请输入旧密码', trigger: 'blur' }],
-  newPassword: [{ required: true, message: '请输入新密码', trigger: 'blur' }],
+  newPassword: [{ required: true, message: '请输入新密码', trigger: 'blur' }, {
+    validator: (rule: any, value: string) => {
+      const passwordRegex = /^(?=(.*[A-Z]))(?=(.*[a-z]))(?=(.*[0-9]))(?=(.*[^A-Za-z0-9])).{8,}$/;
+      if (!passwordRegex.test(value)) {
+        return new Error('密码必须至少8个字符，并且包含大写字母、小写字母、数字和特殊字符中的三类');
+      }
+      return true;
+    },
+    trigger: 'blur'
+  }],
   confirmPassword: [
     { required: true, message: '请确认新密码', trigger: 'blur' },
     {
@@ -109,7 +118,7 @@ const goForgetPassword = () => {
 }
 
 .change-container {
-   width: 100%;
+  width: 100%;
   display: flex;
   flex-direction: column;
   /* 上下布局 */
