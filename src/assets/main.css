@@ -1,12 +1,30 @@
+/* main.css */
+
+/* 引入基础样式 */
 @import './base.css';
 
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+/* 全局 body 样式 */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+  background-color: #f5f5f5;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* 页面内容水平居中 */
 }
 
+/* #app 容器 */
+#app {
+  width: 100%;
+ /* max-width: 1200px;  页面最大宽度 */
+  padding: 0 16px;   /* 内边距 */
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+/* a 链接样式 */
 a,
 .green {
   text-decoration: none;
@@ -18,18 +36,5 @@ a,
 @media (hover: hover) {
   a:hover {
     background-color: hsla(160, 100%, 37%, 0.2);
-  }
-}
-
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
-
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
   }
 }

@@ -1,41 +1,75 @@
-<template>
-   <n-message-provider>
-  <div id="app">
-    <router-view></router-view> <!-- 这里会根据路由显示不同的组件 -->
-  </div>
-  </n-message-provider>
-</template>
-
-<script setup>
-// 通过 import 引入路由器配置
-import { useRouter } from 'vue-router';
+<script setup lang="ts">
+import { RouterView } from 'vue-router'
 </script>
 
-<style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #42b983;
+<template>
+  <n-dialog-provider>
+    <n-message-provider>
+      <RouterView />
+    </n-message-provider>
+  </n-dialog-provider>
+</template>
+
+<style scoped>
+/* 可选全局 header、logo、nav 样式 */
+header {
+  line-height: 1.5;
+  max-height: 100vh;
+}
+
+.logo {
+  display: block;
+  margin: 0 auto 2rem;
+}
+
+nav {
   width: 100%;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 2rem;
 }
 
-nav ul {
-  list-style-type: none;
-  padding: 0;
+nav a.router-link-exact-active {
+  color: var(--color-text);
 }
 
-nav li {
-  display: inline;
-  margin-right: 10px;
+nav a.router-link-exact-active:hover {
+  background-color: transparent;
 }
 
-h1 {
-  font-size: 2em;
+nav a {
+  display: inline-block;
+  padding: 0 1rem;
+  border-left: 1px solid var(--color-border);
 }
 
-p {
-  font-size: 1.2em;
+nav a:first-of-type {
+  border: 0;
+}
+
+@media (min-width: 1024px) {
+  header {
+    display: flex;
+    place-items: center;
+    padding-right: calc(var(--section-gap) / 2);
+  }
+
+  .logo {
+    margin: 0 2rem 0 0;
+  }
+
+  header .wrapper {
+    display: flex;
+    place-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  nav {
+    text-align: left;
+    margin-left: -1rem;
+    font-size: 1rem;
+    padding: 1rem 0;
+    margin-top: 1rem;
+  }
 }
 </style>

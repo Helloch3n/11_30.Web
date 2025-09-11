@@ -97,9 +97,9 @@ const goForgetPassword = () => {
 
 <style scoped>
 .change-wrapper {
-  height: 100vh;
+  height: 100%;
   /* 占满屏幕 */
-  width: 100vh;
+  width: 100%;
   display: flex;
   justify-content: center;
   /* 水平居中 */
@@ -109,6 +109,7 @@ const goForgetPassword = () => {
 }
 
 .change-container {
+   width: 100%;
   display: flex;
   flex-direction: column;
   /* 上下布局 */

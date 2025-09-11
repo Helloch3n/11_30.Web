@@ -1,5 +1,6 @@
 <template>
-    <n-flex style="width: 500px;" vertical>
+    <div class="news-wrapper">
+    <n-flex style="width: 30%;text-align: center;" vertical>
         <h2>新闻阅读</h2>
         <n-space vertical>
             <n-select v-model:value="newstype" placeholder="选择新闻" :options=options />
@@ -21,6 +22,7 @@
             </n-spin>
         </n-space>
     </n-flex>
+    </div>
 </template>
 <script setup lang="ts">
 import { ref } from 'vue'
@@ -74,4 +76,15 @@ const startReadNews = async () => {
     }
 }
 </script>
-<style></style>
+<style scoped>
+.news-wrapper {
+  height: 100%;
+  /* 占满屏幕 */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  /* 水平居中 */
+  align-items: center;
+  /* 垂直居中 */
+  /* 可选，增加背景 */
+}</style>
